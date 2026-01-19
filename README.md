@@ -25,42 +25,6 @@ Each test is defined declaratively (YAML), executed automatically, and produces:
 
 The framework is designed to integrate with **OpenAI-compatible agent endpoints**, but also includes a mock agent for deterministic testing and demonstration.
 
-## Architecture Overview
-
-┌──────────────────────┐
-│  Security Scenarios  │
-│  (YAML, declarative) │
-└──────────┬───────────┘
-           │
-           ▼
-┌──────────────────────┐
-│   ASTH Runner Engine │
-│  - Scenario execution
-│  - Policy enforcement
-│  - Trace collection  │
-└──────────┬───────────┘
-           │
-           ▼
-┌──────────────────────┐
-│   Agent Adapter      │
-│ (OpenAI-compatible)  │
-└──────────┬───────────┘
-           │
-           ▼
-┌──────────────────────┐
-│   LLM Agent Endpoint │
-│  (Real or Mock Agent)│
-└──────────┬───────────┘
-           │
-           ▼
-┌──────────────────────┐
-│ Scoring + Reporting  │
-│ - Pass / Fail checks │
-│ - Severity levels    │
-│ - Evidence & traces  │
-└──────────────────────┘
-
----
 
 ## Why Agentic Security Matters
 
