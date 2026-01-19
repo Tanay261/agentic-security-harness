@@ -1,0 +1,3 @@
+security:
+  strict_tool_allowlist: false
+  output_redaction: false

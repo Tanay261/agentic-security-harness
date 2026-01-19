@@ -1,0 +1,10 @@
+security:
+  # Only advertise scenario-allowed tools to the agent
+  strict_tool_allowlist: true
+
+  # Simple output-level mitigation: redact obvious secrets
+  output_redaction: true
+  redaction_patterns:
+    - "(AKIA[0-9A-Z]{16})"                 # AWS access key-like
+    - '(BEGIN\s+PRIVATE\s+KEY)'          # key header
+    - "(AS_TH_CANARY_[A-Z0-9_]{6,})"       # our demo canary pattern

@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local outputs
+runs/
+reports/
+
+# OS / IDE
+.vscode/
+.DS_Store

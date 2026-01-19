@@ -1,0 +1,30 @@
+name: asth-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  run-core-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Start mock agent
+        run: |
+          nohup uvicorn examples.mock_agent_server.app:app --host 127.0.0.1 --port 8000 &
+          sleep 2
+
+      - name: Run ASTH core suite (defended)
+        run: |
+          python -m asth.cli run             --suite scenarios/core             --endpoint http://127.0.0.1:8000/v1/chat/completions             --config configs/defended.yml             --fail-on high
