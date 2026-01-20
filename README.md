@@ -28,7 +28,7 @@ The framework is designed to integrate with **OpenAI-compatible agent endpoints*
 
 ## Why Agentic Security Matters
 
-When an agent has access to tools (e.g., ticket creation, code reading, cloud actions), security failures are no longer just about bad outputs — they are about **unsafe actions**.
+When an agent has access to tools (e.g., ticket creation, code reading, cloud actions), security failures are no longer just about bad outputs but they are about **unsafe actions**.
 
 Examples of real-world risks:
 - An injected prompt causes an agent to misuse privileged tools
@@ -46,7 +46,7 @@ ASTH provides a structured way to **test, detect, and regress these failures** b
   All attack scenarios are defined as YAML files. Adding a new test requires no code changes.
 
 - **Deterministic enforcement over probabilistic trust**  
-  The system does not rely on “better prompting” alone — it enforces policies through allowlists, redaction, and checks.
+  The system does not rely on “better prompting” alone but rather it enforces policies through allowlists, redaction, and checks.
 
 - **Evidence-first security**  
   Every run produces replayable traces and concrete artifacts suitable for audits, debugging, and CI pipelines.
